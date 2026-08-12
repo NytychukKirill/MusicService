@@ -1,15 +1,30 @@
-﻿namespace MusicService.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace MusicService.Models
 {
     public class User
     {
-        public Guid Id { get; set; }
+        public User()
+        {
+            
+        }
 
-        public string UserName { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
-        public string UserEmail { get; set; }
+        [Required(ErrorMessage = "User name is required.")]
+        [MinLength(4, ErrorMessage = "User name must be at least 4 characters long.")]
+        [MaxLength(30, ErrorMessage = "User name cannot exceed 30 characters.")]
+        public string UserName { get; set; } = string.Empty;
 
-        public string UserPassword { get; set; }
+        [Required(ErrorMessage = "Email is required.")]
+        [MaxLength(250, ErrorMessage = "Email cannot exceed 250 characters.")]
+        [EmailAddress(ErrorMessage = "Invalid email format.")]
+        public string UserEmail { get; set; } = string.Empty;
 
-        // git test
+        [Required(ErrorMessage = "Password is required.")]
+        [MinLength(8, ErrorMessage = "Password must be at least 8 characters long.")]
+        [MaxLength(100, ErrorMessage = "Password cannot exceed 100 characters.")]
+        public string UserPassword { get; set; } = string.Empty;
+
     }
 }
