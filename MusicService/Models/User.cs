@@ -26,5 +26,9 @@ namespace MusicService.Models
         [MaxLength(100, ErrorMessage = "Password cannot exceed 100 characters.")]
         public string UserPassword { get; set; } = string.Empty;
 
+        public string? ImageUrl { get; set; }
+
+        public ICollection<Playlist> Playlists { get; set; } = new List<Playlist>();
+        public ICollection<Track> LikedTracks { get; set; } = new List<Track>();
     }
 }
