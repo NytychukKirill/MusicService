@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Сохраняем наши монохромные сферы -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="glass-container">
+        <!-- Делаем панель чуть шире за счет отступов -->
+        <div class="glass-panel" style="padding: 40px;">
+            <h1>Реєстрація</h1>
+            <p class="subtitle">Створіть аккаунт для прослуховування музики</p>
+
+            <form id="signupForm" class="form-container">
+                <div class="input-group">
+                    <!-- Атрибуты minlength и maxlength дублируют валидацию C# -->
+                    <input type="text" id="username" placeholder="Ім'я користувача" required minlength="4" maxlength="30">
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Пароль (мінімум 8 символів)" required minlength="8">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="glass-btn highlight" style="width: 100%; cursor: pointer;">Зарегистрироваться</button>
+                    <a href="/" class="glass-btn" style="display: block; width: 100%; box-sizing: border-box;">На главную</a>
+                </div>
+
+                <div id="errorMsg" class="msg msg-error"></div>
+                <div id="successMsg" class="msg msg-success"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Music Service</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Жидкие анимированные фоновые элементы -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="glass-container">
+        <h1>Lexema Music</h1>
+        <p class="subtitle">Погрузись в світ музики</p>
+
+        <div class="track glass-panel" onclick="showAuthModal()">
+            <span class="play-icon">▶</span>
+            <div class="track-info">
+                <span class="track-title">Трек</span>
+                <span class="track-artist">Виконавець</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="authModal" class="modal">
+        <div class="modal-content glass-panel">
+            <h2>Потрібна авторизація</h2>
+            <p>Щоб слухати музику, увійдіть в аккаунт або зареєструйтесь.</p>
+            <div class="modal-actions">
+                <a href="/login" class="glass-btn">Вхід</a>
+                <a href="/signup" class="glass-btn highlight">Реєстрація</a>
+            </div>
+            <button class="close-btn" onclick="hideAuthModal()">Скасування</button>
+        </div>
+    </div>
+
+    <script src="js/auth-modal.js"></script>
+</body>
+</html>

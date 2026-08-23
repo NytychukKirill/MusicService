@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="glass-container">
+        <div class="glass-panel" style="padding: 40px;">
+            <h1>Вхід в аккаунт</h1>
+            <p class="subtitle">Вітаємо назад</p>
+
+            <form id="loginForm" class="form-container">
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Пароль" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="glass-btn highlight" style="width: 100%; cursor: pointer;">Войти</button>
+                    <a href="/" class="glass-btn" style="display: block; width: 100%; box-sizing: border-box;">На главную</a>
+                </div>
+
+                <div id="errorMsg" class="msg msg-error"></div>
+                <div id="successMsg" class="msg msg-success"></div>
+            </form>
+        </div>
+    </div>
+    <script src="/js/login.js"></script>
+</body>
+</html>

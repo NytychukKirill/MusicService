@@ -1,0 +1,261 @@
+﻿/* Базовые настройки: Двухцветный минимализм */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #101720; /* Основной глубокий фон */
+    color: #F1F5F9; /* Основной цвет текста и элементов */
+    overflow: hidden;
+}
+
+/* --- LIQUID BACKGROUND (Монохромное свечение) --- */
+/* Используем только цвет текста с сильной прозрачностью для создания объема */
+.blob {
+    position: absolute;
+    filter: blur(80px);
+    z-index: -1;
+    animation: float 10s infinite ease-in-out alternate;
+    background: #F1F5F9;
+}
+
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    opacity: 0.03; /* Едва заметный свет */
+    top: -10%;
+    left: -10%;
+}
+
+.blob-2 {
+    width: 300px;
+    height: 300px;
+    opacity: 0.02;
+    bottom: -10%;
+    right: -5%;
+    animation-delay: -2s;
+}
+
+.blob-3 {
+    width: 250px;
+    height: 250px;
+    opacity: 0.04;
+    top: 40%;
+    left: 40%;
+    animation-delay: -4s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(50px, 50px) scale(1.1);
+    }
+}
+
+/* --- GLASSMORPHISM (Стекло) --- */
+.glass-container {
+    max-width: 600px;
+    margin: 10vh auto;
+    padding: 20px;
+    text-align: center;
+}
+
+/* --- GLASSMORPHISM (Ультра-прозрачное стекло) --- */
+.glass-panel {
+    /* Оставляем заливку почти невидимой (1%) */
+    background: rgba(241, 245, 249, 0.01);
+    /* Добавляем немного блюра (3px) для приятной матовости */
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    /* Тонкие рамки и мягкая тень */
+    border: 1px solid rgba(241, 245, 249, 0.05);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+}
+
+/* Типографика */
+h1 {
+    margin-bottom: 5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #F1F5F9;
+}
+
+.subtitle {
+    color: rgba(241, 245, 249, 0.6);
+    margin-bottom: 40px;
+}
+
+/* Трек */
+.track {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .track:hover {
+        background: rgba(241, 245, 249, 0.02);
+        transform: translateY(-2px);
+        border: 1px solid rgba(241, 245, 249, 0.08);
+    }
+
+.play-icon {
+    font-size: 20px;
+    margin-right: 15px;
+    color: #F1F5F9;
+}
+
+.track-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.track-title {
+    font-weight: bold;
+    font-size: 16px;
+    color: #F1F5F9;
+}
+
+.track-artist {
+    font-size: 13px;
+    color: rgba(241, 245, 249, 0.5);
+}
+
+/* --- МОДАЛЬНОЕ ОКНО --- */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Делаем затемнение фона менее плотным (60% вместо 85%) */
+    background: rgba(16, 23, 32, 0.6);
+    backdrop-filter: blur(1px); /* Едва заметное размытие окружения */
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+    .modal.show {
+        opacity: 1;
+    }
+
+.modal-content {
+    width: 350px;
+    margin: 20vh auto;
+    padding: 30px;
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal.show .modal-content {
+    transform: translateY(0);
+}
+
+/* Кнопки */
+.modal-actions {
+    margin: 25px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Обычная кнопка (Войти) */
+.glass-btn {
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #F1F5F9;
+    background: rgba(241, 245, 249, 0.03);
+    border: 1px solid rgba(241, 245, 249, 0.15);
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+    .glass-btn:hover {
+        background: rgba(241, 245, 249, 0.08);
+    }
+
+    /* Акцентная кнопка (Регистрация) - выделяем её чуть большей яркостью белого */
+    .glass-btn.highlight {
+        background: rgba(241, 245, 249, 0.1);
+        border-color: rgba(241, 245, 249, 0.3);
+    }
+
+        .glass-btn.highlight:hover {
+            background: rgba(241, 245, 249, 0.2);
+            box-shadow: 0 0 15px rgba(241, 245, 249, 0.1);
+        }
+
+/* Кнопка закрытия */
+.close-btn {
+    background: none;
+    border: none;
+    color: rgba(241, 245, 249, 0.4);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+    .close-btn:hover {
+        color: #F1F5F9;
+    }
+
+/* --- ФОРМЫ ВВОДА --- */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(241, 245, 249, 0.02); /* Почти прозрачный фон */
+    border: 1px solid rgba(241, 245, 249, 0.1);
+    border-radius: 8px;
+    color: #F1F5F9;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box; /* Чтобы поля не вылезали за края */
+}
+
+    .input-group input::placeholder {
+        color: rgba(241, 245, 249, 0.3);
+    }
+
+    .input-group input:focus {
+        background: rgba(241, 245, 249, 0.05);
+        border-color: rgba(241, 245, 249, 0.3);
+        box-shadow: 0 0 10px rgba(241, 245, 249, 0.05);
+    }
+
+/* Сообщения об успехе и ошибке */
+.msg {
+    font-size: 14px;
+    margin-top: 15px;
+    display: none;
+}
+
+.msg-error {
+    color: rgba(241, 245, 249, 0.7);
+    border-left: 2px solid #ff4757;
+    padding-left: 10px;
+    text-align: left;
+}
+
+.msg-success {
+    color: rgba(241, 245, 249, 0.7);
+    border-left: 2px solid #2ed573;
+    padding-left: 10px;
+    text-align: left;
+}

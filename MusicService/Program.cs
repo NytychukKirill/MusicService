@@ -19,10 +19,11 @@ builder.Services.AddScoped<FileStorageService>();
 
 builder.Services.AddControllers();
 
+builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
+
 var app = builder.Build();
 
-app.MapGet("/", () => "Music Service is running.");
-
+app.UseStaticFiles();
 app.UseAuthentication();
 app.MapControllers();
 app.Run();
