@@ -19,10 +19,15 @@
         const data = await response.json();
 
         if (response.ok) {
+            // СОХРАНЯЕМ ТОКЕН В ПАМЯТЬ БРАУЗЕРА
+            localStorage.setItem('jwtToken', data.token);
+
             successMsg.textContent = data.message;
             successMsg.style.display = 'block';
+
+            // Перекидываем на главную
             setTimeout(() => window.location.href = '/', 2000);
-        } else {
+        } else { // <--- ДОБАВЛЕНА ЗАКРЫВАЮЩАЯ СКОБКА ЗДЕСЬ
             errorMsg.textContent = data.message || 'Помилка входу';
             errorMsg.style.display = 'block';
         }

@@ -18,8 +18,9 @@ namespace MusicService.Controllers.UserControllers
         [HttpPost]
         public async Task<IActionResult> LoginUser([FromBody] LoginUserQuery query)
         {
-            var result = await mediator.Send(query);
-            if (result == null)
+            var token = await mediator.Send(query);
+           
+            if (token == null)
             {
                 return Unauthorized(new { message = "Невірний email або пароль." });
             }
