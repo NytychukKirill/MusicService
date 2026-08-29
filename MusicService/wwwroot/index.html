@@ -1,11 +1,17 @@
 ﻿<!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <title>Music Service</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- Верхняя навигация -->
+    <div class="top-nav" style="position: absolute; top: 20px; right: 30px; z-index: 100; display: flex; gap: 15px; align-items: center;">
+        <a href="/login.html" id="authBtn" class="glass-btn">Увійти</a>
+        <a href="/signup.html" id="regBtn" class="glass-btn highlight">Реєстрація</a>
+    </div>
+
     <!-- Жидкие анимированные фоновые элементы -->
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
@@ -38,5 +44,6 @@
     </div>
 
     <script src="js/auth-modal.js"></script>
+    <script src="js/auth-state.js"></script>
 </body>
 </html>

@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мій Профіль</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="glass-container">
+        <div class="glass-panel" style="padding: 40px; text-align: center;">
+            <h1 id="profileTitle">Загрузка...</h1>
+
+            <div id="profileData" style="display: none; margin-top: 20px;">
+                <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                    <label style="color: #ccc; font-size: 0.9em;">ID Користувача</label>
+                    <div id="userIdDisplay" style="color: white; font-size: 1.1em; word-break: break-all;"></div>
+                </div>
+
+                <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                    <label style="color: #ccc; font-size: 0.9em;">Ім'я</label>
+                    <div id="userNameDisplay" style="color: white; font-size: 1.1em;"></div>
+                </div>
+
+                <div class="input-group" style="text-align: left; margin-bottom: 25px;" id="emailContainer">
+                    <label style="color: #ccc; font-size: 0.9em;">Email</label>
+                    <div id="userEmailDisplay" style="color: white; font-size: 1.1em;"></div>
+                </div>
+
+                <button id="logoutBtn" class="glass-btn highlight" style="width: 100%;">Вийти з акаунту</button>
+            </div>
+
+            <div id="errorMsg" class="msg msg-error"></div>
+        </div>
+    </div>
+    <script src="/js/profile.js"></script>
+</body>
+</html>

@@ -3,9 +3,20 @@ const modal = document.getElementById('authModal');
 
 // Функция для показа окна
 function showAuthModal() {
-    modal.style.display = 'block';
+    // Проверяем, есть ли токен в памяти
+    const token = localStorage.getItem('jwtToken');
 
-    // Небольшая задержка для плавного CSS-перехода (opacity и transform)
+    if (token) {
+        // Если токен ЕСТЬ — значит пользователь уже вошел! 
+        // Окно не показываем. Вместо этого тут мы будем запускать музыку.
+        // Пока просто выведем сообщение для теста:
+        alert('Ви авторизовані! Тут почне грати музика 🎵');
+        return; // Прерываем функцию, окно не откроется
+    }
+
+    // Если токена НЕТ — показываем окно с просьбой войти
+    if (!modal) return;
+    modal.style.display = 'block';
     setTimeout(() => {
         modal.classList.add('show');
     }, 10);
@@ -13,15 +24,14 @@ function showAuthModal() {
 
 // Функция для скрытия окна
 function hideAuthModal() {
+    if (!modal) return;
     modal.classList.remove('show');
-
-    // Ждем окончания анимации (0.3s из CSS) перед тем как полностью скрыть элемент
     setTimeout(() => {
         modal.style.display = 'none';
     }, 300);
 }
 
-// Закрытие окна по клику вне его области (по темному фону)
+// Закрытие окна по клику вне его области
 window.onclick = function (event) {
     if (event.target === modal) {
         hideAuthModal();

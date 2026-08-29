@@ -2,15 +2,15 @@
 using MediatR;
 using MusicService.Commands;
 
-namespace MusicService.Controllers.UserControllers
+namespace MusicService.Controllers.LogInAndSingUp
 {
     [ApiController]
     [Route("/login")]
-    public class LogInUser : ControllerBase
+    public class LogIn : ControllerBase
     {
         private readonly IMediator mediator;
 
-        public LogInUser(IMediator mediator)
+        public LogIn(IMediator mediator)
         {
             this.mediator = mediator;
         }
@@ -24,7 +24,7 @@ namespace MusicService.Controllers.UserControllers
             {
                 return Unauthorized(new { message = "Невірний email або пароль." });
             }
-            return Ok(new { message = "Вхід успішний." });
+            return Ok(new { message = "Вхід успішний.", token = token });
         }
     }
 }

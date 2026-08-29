@@ -9,7 +9,7 @@ namespace MusicService.Controllers.PageControllers
         [HttpGet]
         public IActionResult MainPage()
         {
-            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "main.html");
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "index.html");
 
             if(!System.IO.File.Exists(filePath))
             {

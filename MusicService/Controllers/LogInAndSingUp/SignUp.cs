@@ -2,15 +2,15 @@
 using MediatR;
 using MusicService.Commands;
 
-namespace MusicService.Controllers.UserControllers
+namespace MusicService.Controllers.LogInAndSingUp
 {
     [ApiController]
     [Route("/signup")]
-    public class SignUpUser : ControllerBase
+    public class SignUp : ControllerBase
     {
         private readonly IMediator mediator;
 
-        public SignUpUser(IMediator mediator)
+        public SignUp(IMediator mediator)
         {
             this.mediator = mediator;
         }
