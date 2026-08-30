@@ -17,8 +17,9 @@ namespace MusicService.Handlers
 
         public async Task<bool> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
         {
-            bool userExists = await context.Users.AnyAsync(u => u.UserEmail == request.UserEmail, cancellationToken);
-            if (userExists)
+            bool emailExists = await context.Users.
+                AnyAsync(u => u.UserEmail == request.UserEmail, cancellationToken);
+            if (emailExists)
             {
                 return false;
             }
@@ -32,6 +33,7 @@ namespace MusicService.Handlers
 
             context.Users.Add(newUser);
             await context.SaveChangesAsync(cancellationToken);
+
             return true;
         }
     }

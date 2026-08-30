@@ -21,7 +21,7 @@ namespace MusicService.Controllers.LogInAndSingUp
             var result = await mediator.Send(command);
             if(!result)
             {
-                return BadRequest(new { massege = "Користувач з таким email вже існує." });
+                return BadRequest(new { message = "Користувач з таким email вже існує." });
             }
            
             return Ok(new { message = "Реєстрація успішна." });
