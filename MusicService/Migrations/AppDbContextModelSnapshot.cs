@@ -154,6 +154,9 @@ namespace MusicService.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("UserEmail")
+                        .IsUnique();
+
                     b.ToTable("Users");
                 });
 
