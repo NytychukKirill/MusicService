@@ -23,7 +23,7 @@ namespace MusicService.Models
         public string CoverImageUrl { get; set; } = string.Empty;
 
         public Guid ArtistId { get; set; }
-        public Artist? Artist { get; set; }
+        public Artist Artist { get; set; } = null!;
 
         public ICollection<Track> Tracks { get; set; } = new List<Track>();
     }

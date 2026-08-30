@@ -22,9 +22,13 @@ namespace MusicService.Models
         [Required(ErrorMessage = "Audio file URL is required.")]
         public string AudioFileUrl { get; set; } = string.Empty;
 
+        public Guid ArtistId { get; set; }
+        public Artist Artist { get; set; } = null!;
+
         public Guid AlbumId { get; set; }
-        public Album? Album { get; set; }
+        public Album Album { get; set; } = null!;
 
         public ICollection<User> LikedByUsers { get; set; } = new List<User>();
+        public ICollection<Playlist> Playlists { get; set; } = new List<Playlist>();
     }
 }

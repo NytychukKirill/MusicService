@@ -23,5 +23,6 @@ namespace MusicService.Models
         public string ImageUrl { get; set; } = string.Empty;
 
         public ICollection<Album> Albums { get; set; } = new List<Album>();
+        public ICollection<Track> Tracks { get; set; } = new List<Track>();
     }
 }

@@ -16,7 +16,7 @@ namespace MusicService.Models
         public string Title { get; set; } = string.Empty;
 
         public Guid UserId { get; set; }
-        public User? User { get; set; }
+        public User User { get; set; } = null!;
 
         public ICollection<Track> Tracks { get; set; } = new List<Track>();
     }
