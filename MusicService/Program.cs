@@ -26,7 +26,7 @@ builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Progr
 
 var jwtKey = builder.Configuration["JwtSettings:SecretKey"];
 
-if(string.IsNullOrEmpty(jwtKey))
+if (string.IsNullOrEmpty(jwtKey))
 {
     throw new InvalidOperationException("Error: JWT Key is missing in appsettings.json!");
 }

@@ -12,6 +12,7 @@ namespace MusicService.Data
         public DbSet<Album> Albums { get; set; }
         public DbSet<Track> Tracks { get; set; }
         public DbSet<Playlist> Playlists { get; set; }
+        public DbSet<ArtistApplication> ArtistApplications { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

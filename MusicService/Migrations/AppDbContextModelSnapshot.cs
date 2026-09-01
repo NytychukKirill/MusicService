@@ -104,15 +104,15 @@ namespace MusicService.Migrations
                     b.Property<Guid>("AlbumId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("ArtistId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("AudioFileUrl")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("DurationSeconds")
                         .HasColumnType("integer");
-
-                    b.Property<Guid?>("PlaylistId")
-                        .HasColumnType("uuid");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -123,7 +123,7 @@ namespace MusicService.Migrations
 
                     b.HasIndex("AlbumId");
 
-                    b.HasIndex("PlaylistId");
+                    b.HasIndex("ArtistId");
 
                     b.ToTable("Tracks");
                 });
@@ -158,6 +158,21 @@ namespace MusicService.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("PlaylistTrack", b =>
+                {
+                    b.Property<Guid>("PlaylistsId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TracksId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("PlaylistsId", "TracksId");
+
+                    b.HasIndex("TracksId");
+
+                    b.ToTable("PlaylistTrack");
                 });
 
             modelBuilder.Entity("TrackUser", b =>
@@ -205,11 +220,30 @@ namespace MusicService.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MusicService.Models.Playlist", null)
+                    b.HasOne("MusicService.Models.Artist", "Artist")
                         .WithMany("Tracks")
-                        .HasForeignKey("PlaylistId");
+                        .HasForeignKey("ArtistId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Album");
+
+                    b.Navigation("Artist");
+                });
+
+            modelBuilder.Entity("PlaylistTrack", b =>
+                {
+                    b.HasOne("MusicService.Models.Playlist", null)
+                        .WithMany()
+                        .HasForeignKey("PlaylistsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MusicService.Models.Track", null)
+                        .WithMany()
+                        .HasForeignKey("TracksId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("TrackUser", b =>
@@ -235,10 +269,7 @@ namespace MusicService.Migrations
             modelBuilder.Entity("MusicService.Models.Artist", b =>
                 {
                     b.Navigation("Albums");
-                });
 
-            modelBuilder.Entity("MusicService.Models.Playlist", b =>
-                {
                     b.Navigation("Tracks");
                 });
 
